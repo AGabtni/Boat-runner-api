@@ -47,7 +47,10 @@ const put = (req, res) => {
     var name = req.body.Name;
     var score = req.body.Score;
 
-
+    if(score == 0){
+        res.send("Invalid score");
+        return ;
+    }
 
     var query = firebase.database().ref("/Scores/").orderByKey();
     var foundEntry = false;
@@ -55,7 +58,7 @@ const put = (req, res) => {
         .then(function(snapshot) {
             snapshot.forEach(function(childSnapshot) {
                 if (childSnapshot.val().Name == name) {
-                    res.send("User already exists there.");
+                    res.send("User already exists .");
                     foundEntry = true;
                 }
 
